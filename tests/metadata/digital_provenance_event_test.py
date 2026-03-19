@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 import xml_helpers.utils
 
+from lxml import etree
 from mets_builder.metadata import (DigitalProvenanceAgentMetadata,
                                    DigitalProvenanceEventMetadata,
                                    TechnicalFileObjectMetadata)
@@ -166,3 +167,30 @@ def test_invalid_event_outcomes(invalid_outcome):
     )
     with pytest.raises(ValueError):
         event.outcome = invalid_outcome
+
+
+@pytest.mark.parametrize(
+    "input_xml",
+    [
+        etree.fromstring(
+            b'<?xml version="1.0" encoding="UTF-8"?>'
+            b"<test>Test Detail Extension</test>"
+        ),
+        None,
+    ],
+)
+def test_event_detail_extension(input_xml):
+    """Test event with outcome_detail_extension paramter"""
+    event = DigitalProvenanceEventMetadata(
+        event_type="event-type",
+        datetime="2000-01-01T10:11:12",
+        detail="event-detail",
+        outcome="success",
+        outcome_detail="event-outcome-detail",
+        outcome_detail_extension=input_xml,
+    )
+    if input_xml is not None:
+        assert isinstance(event.outcome_detail_extension, etree._Element)
+        assert event.outcome_detail_extension == input_xml
+    else:
+        assert event.outcome_detail_extension is None

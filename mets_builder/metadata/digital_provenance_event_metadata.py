@@ -1,14 +1,24 @@
 """Module for DigitalProvenanceEventMetadata class."""
+from __future__ import annotations
+
 from enum import Enum
-from typing import List, Optional, Union
+from typing import TYPE_CHECKING, Any
 
 import premis
-from lxml import etree
 
-from mets_builder.metadata import (ComparableMixin,
-                                   DigitalProvenanceAgentMetadata,
-                                   Metadata, MetadataFormat, MetadataType,
-                                   TechnicalObjectMetadata)
+from mets_builder.metadata import (
+    ComparableMixin,
+    DigitalProvenanceAgentMetadata,
+    Metadata,
+    MetadataFormat,
+    MetadataType,
+    TechnicalObjectMetadata,
+)
+
+if TYPE_CHECKING:
+    from lxml import etree
+
+    from mets_builder.serialize import _SerializerState
 
 
 class EventOutcome(Enum):
@@ -55,7 +65,7 @@ class _LinkedAgent(ComparableMixin):
         self,
         agent_metadata: DigitalProvenanceAgentMetadata,
         agent_role: str
-    ):
+    ) -> None:
         """Constructor for _LinkedAgent."""
         self.agent_metadata = agent_metadata
         self.agent_role = agent_role
@@ -68,7 +78,7 @@ class _LinkedObject(ComparableMixin):
         self,
         object_metadata: TechnicalObjectMetadata,
         object_role: str
-    ):
+    ) -> None:
         """Constructor for _LinkedObject."""
         self.object_metadata = object_metadata
         self.object_role = object_role
@@ -80,6 +90,7 @@ class DigitalProvenanceEventMetadata(Metadata):
     The Event entity aggregates information about an action that involves one
     or more digital objects.
     """
+
     METADATA_TYPE = MetadataType.DIGITAL_PROVENANCE
     METADATA_FORMAT = MetadataFormat.PREMIS_EVENT
     METADATA_FORMAT_VERSION = "2.3"
@@ -88,12 +99,13 @@ class DigitalProvenanceEventMetadata(Metadata):
         self,
         event_type: str,
         detail: str,
-        outcome: Union[EventOutcome, str],
+        outcome: EventOutcome | str,
         outcome_detail: str,
-        datetime: Optional[str] = None,
-        event_identifier_type: Optional[str] = None,
-        event_identifier: Optional[str] = None,
-        **kwargs
+        outcome_detail_extension: etree._Element | None = None,
+        datetime: str | None = None,
+        event_identifier_type: str | None = None,
+        event_identifier: str | None = None,
+        **kwargs: Any
     ) -> None:
         """Constructor for DigitalProvenanceEventMetadata class.
 
@@ -109,6 +121,8 @@ class DigitalProvenanceEventMetadata(Metadata):
             from EventOutcome documentation.
         :param outcome_detail: A detailed description of the result or
             product of the event.
+        :param outcome_detail_extension: Additional XML data of the result
+            or product of the event.
         :param datetime: The single date and time, or date and time
             range, at or during which the event occurred.
 
@@ -125,12 +139,13 @@ class DigitalProvenanceEventMetadata(Metadata):
         self.detail = detail
         self.outcome = outcome
         self.outcome_detail = outcome_detail
+        self.outcome_detail_extension = outcome_detail_extension
         self._set_event_identifier_and_type(
             event_identifier_type, event_identifier
         )
 
-        self.linked_agents: List[_LinkedAgent] = []
-        self.linked_objects: List[_LinkedObject] = []
+        self.linked_agents: list[_LinkedAgent] = []
+        self.linked_objects: list[_LinkedObject] = []
 
         super().__init__(
             metadata_type=self.METADATA_TYPE,
@@ -256,7 +271,7 @@ class DigitalProvenanceEventMetadata(Metadata):
         ]
         return linked_object_ids
 
-    def _to_xml_element_tree(self, state) -> etree._Element:
+    def _to_xml_element_tree(self, state: _SerializerState) -> etree._Element:
         """Serialize this metadata object to XML using lxml elements.
 
         :returns: The root element of the XML document
@@ -269,7 +284,10 @@ class DigitalProvenanceEventMetadata(Metadata):
 
         outcome = premis.outcome(
             outcome=self.outcome.value,
-            detail_note=self.outcome_detail
+            detail_note=self.outcome_detail,
+            detail_extension=[self.outcome_detail_extension]
+            if self.outcome_detail_extension is not None
+            else [],
         )
 
         linked_agents = self._serialize_linked_agents_to_xml_elements(state)
