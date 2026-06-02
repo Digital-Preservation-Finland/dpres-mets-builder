@@ -279,7 +279,8 @@ def test_parse_mets_header(mets_object):
     [
         (metadata.MetadataType.DESCRIPTIVE, "dmdSec"),
         (metadata.MetadataType.TECHNICAL, "techMD"),
-        (metadata.MetadataType.DIGITAL_PROVENANCE, "digiprovMD")
+        (metadata.MetadataType.DIGITAL_PROVENANCE, "digiprovMD"),
+        (metadata.MetadataType.RIGHTS, "rightsMD")
     ]
 )
 def test_parse_metadata_element(metadata_type, root_element_tag):

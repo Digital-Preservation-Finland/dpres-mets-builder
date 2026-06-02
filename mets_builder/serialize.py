@@ -244,7 +244,7 @@ def _parse_metadata_element(
     elif metadata.metadata_type == MetadataType.DESCRIPTIVE:
         element_builder_function = mets_elements.dmdsec
     elif metadata.metadata_type == MetadataType.RIGHTS:
-        raise NotImplementedError
+        element_builder_function = mets_elements.rightsmd
     elif metadata.metadata_type == MetadataType.SOURCE:
         raise NotImplementedError
 
