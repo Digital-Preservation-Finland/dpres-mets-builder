@@ -141,6 +141,10 @@ class MetadataFormat(Enum):
     PREMIS_EVENT = "PREMIS:EVENT"
     """PREMIS:EVENT, digital provenance metadata format"""
 
+    # rights metadata formats
+    PREMIS_RIGHTS = "PREMIS:RIGHTS"
+    """PREMIS:RIGHTS, rights metadata format"""
+
     # other
     OTHER = "OTHER"
     """Use if none of the other options apply to the metadata format."""
