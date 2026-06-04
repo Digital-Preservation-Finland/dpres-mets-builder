@@ -94,7 +94,7 @@ class _SerializerState:
     def get_event_identifier(
         self,
         metadata: DigitalProvenanceEventMetadata
-    ) -> defaultdict:
+    ) -> str:
         """
         Get identifier for a digital provenance event object.
         If the metadata object has no identifier,
@@ -108,7 +108,7 @@ class _SerializerState:
     def get_agent_identifier(
         self,
         metadata: DigitalProvenanceAgentMetadata
-    ) -> defaultdict:
+    ) -> str:
         """
         Get identifier for a digital provenance agent object.
         If the metadata object has no identifier,
