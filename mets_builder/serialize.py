@@ -13,7 +13,8 @@ from lxml import etree
 from mets_builder.digital_object import DigitalObject
 from mets_builder.metadata import (DigitalProvenanceAgentMetadata,
                                    DigitalProvenanceEventMetadata,
-                                   Metadata, MetadataType)
+                                   Metadata, MetadataType,
+                                   RightsStatementMetadata)
 from mets_builder.uuid import uuid, underscore_uuid
 
 # Prevent circular import caused by type hints with special
@@ -55,6 +56,7 @@ class _SerializerState:
         self._metadata2identifier = defaultdict(lambda: underscore_uuid())
         self._metadata2agent_identifier = defaultdict(lambda: uuid())
         self._metadata2event_identifier = defaultdict(lambda: uuid())
+        self._metadata2rights_identifier = defaultdict(lambda: uuid())
 
     def get_identifier(self, metadata: Metadata) -> defaultdict:
         """
@@ -118,6 +120,20 @@ class _SerializerState:
         if metadata.agent_identifier:
             return metadata.agent_identifier
         return self._metadata2agent_identifier[metadata]
+
+    def get_rights_identifier(
+        self,
+        metadata: RightsStatementMetadata
+    ) -> str:
+        """
+        Get identifier for a digital provenance agent object.
+        If the metadata object has no identifier,
+        generate an unique identifier that will be shared with all
+        other agents that have identical data.
+        """
+        if metadata.rights_identifier:
+            return metadata.rights_identifier
+        return self._metadata2rights_identifier[metadata]
 
 
 def _use_namespace(namespace, attribute):
