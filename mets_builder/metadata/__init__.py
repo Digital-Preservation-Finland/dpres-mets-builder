@@ -29,6 +29,9 @@ from mets_builder.metadata.technical_image_metadata import \
     TechnicalImageMetadata
 from mets_builder.metadata.technical_video_metadata import \
     TechnicalVideoMetadata
+from mets_builder.metadata.rights_metadata import (
+    RightsStatementMetadata, OtherRightsInformation, StatuteInformation
+)
 
 __all__ = [
     "ComparableMixin",
@@ -50,5 +53,8 @@ __all__ = [
     "TechnicalBitstreamObjectMetadata",
     "TechnicalRepresentationObjectMetadata",
     "EventOutcome",
-    "PREMISObjectType"
+    "PREMISObjectType",
+    "RightsStatementMetadata",
+    "OtherRightsInformation",
+    "StatuteInformation",
 ]

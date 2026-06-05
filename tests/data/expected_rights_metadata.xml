@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<premis:rights xmlns:premis="info:lc/xmlns/premis-v2">
+  <premis:rightsStatement>
+    <premis:rightsStatementIdentifier>
+      <premis:rightsStatementIdentifierType>preservation-rights</premis:rightsStatementIdentifierType>
+      <premis:rightsStatementIdentifierValue>_4b312d1a-06be-483a-983c-a645f4a5ac0f</premis:rightsStatementIdentifierValue>
+    </premis:rightsStatementIdentifier>
+    <premis:rightsBasis>fi-dpres-sensitive-data</premis:rightsBasis>
+    <premis:otherRightsInformation>
+      <premis:otherRightsBasis>this and that law</premis:otherRightsBasis>
+      <premis:otherRightsApplicableDates>
+        <premis:startDate>2020-01-01</premis:startDate>
+        <premis:endDate>2022-01-01</premis:endDate>
+      </premis:otherRightsApplicableDates>
+    </premis:otherRightsInformation>
+    <premis:statuteInformation>
+      <premis:statuteJurisdiction>fi</premis:statuteJurisdiction>
+      <premis:statuteCitation>this-reason</premis:statuteCitation>
+    </premis:statuteInformation>
+    <premis:statuteInformation>
+      <premis:statuteJurisdiction>fi</premis:statuteJurisdiction>
+      <premis:statuteCitation>some other reason</premis:statuteCitation>
+      <premis:statuteApplicableDates>
+        <premis:startDate>2020-01-01</premis:startDate>
+        <premis:endDate>2022-01-01</premis:endDate>
+      </premis:statuteApplicableDates>
+    </premis:statuteInformation>
+  </premis:rightsStatement>
+</premis:rights>
